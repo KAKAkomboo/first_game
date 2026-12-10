@@ -5,6 +5,8 @@
 
 label explicit_night3_karra:
 
+    scene cg karra_explicit with fade
+
     "She pulls you into the water, and the steam closes over both of you."
 
     "The spring is hotter than the air, hot enough to make your skin complain and then stop complaining. Karra's hand is still on your jaw. Her thumb moves once, deliberate, across your mouth."
@@ -78,12 +80,15 @@ label explicit_night3_karra:
     karra "(a breathless laugh that turns into a gasp) — {i}bastard{/i} —"
 
     "She breaks with a sound that is almost a shout, her whole body going taut and then loose, one fist striking the stone. The runes flare white-hot down her arm and hold, every line of the fragment burning there, and then begin to fade like coals in rain."
+    show overlay runes with dissolve
 
     "She turns in the water, wraps both arms around your neck, and kisses you hard enough to bruise."
 
     # ---
 
     "Afterwards she sits on the ledge with her feet in the spring, braid ruined, a fresh bruise on her shoulder that she is clearly proud of. She looks at the fading marks on her arm and then at you."
+    scene bg bath with fade
+    show sprite karra grin at girl_right
 
     karra "So. You got it."
 

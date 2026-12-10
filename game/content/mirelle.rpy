@@ -25,6 +25,7 @@ label bond_day1_mirelle:
     "She laughs, briefly."
 
     mirelle "... I like you already. That's unfortunate. For both of us."
+    show sprite mirelle warm
 
     "She takes your free hand, turns it over, and presses two fingers to the inside of your wrist. A healer's habit. Her touch is warm, and steady, and it does not leave."
 
@@ -51,5 +52,6 @@ label bond_day1_mirelle:
     mirelle "It ends {i}waking{/i}. There's a difference. Every person in this valley has lost someone to the war. The Seal offers them quiet. No grief, no fear, no sons coming home in pieces. Is that a crime? Or is it the first mercy anyone has offered them in twenty years?"
 
     "{i}She says it without heat. That's what makes it frightening.{/i}"
+    show sprite mirelle tired
 
     return

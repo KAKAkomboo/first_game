@@ -29,10 +29,13 @@ label bond_day1_aelira:
     aelira "Vespera Shade. Though I suspect you already knew that, and I suspect you know it isn't my name."
 
     "She steps closer, close enough that you can see the silver thread of a repaired seam at her collar, close enough that the steam between you has nowhere to go."
+    scene cg aelira_day with fade
 
     aelira "Don't look so alarmed. I read people the way you read a room. It's the same skill. Only I don't have to touch anyone."
 
     "{i}A lie. She touched you on purpose.{/i}"
+    scene bg steam with fade
+    show sprite aelira at girl_right
 
     menu:
         "Then I'll try to be worth reading.":
@@ -40,12 +43,14 @@ label bond_day1_aelira:
             aelira "Flattery. Cheap, but honest in its way."
             "Her gaze drops to your mouth and returns."
             aelira "I'll allow it."
+            show sprite aelira amused
 
         "You could just tell me what you want and save us both the theatre.":
             $ tag("bold")
             aelira "I could. But then you'd stop performing —"
             "She tilts her head."
             aelira "— and I'd have nothing to watch."
+            show sprite aelira amused
 
         "What I want is to know what the Guild is afraid of. You're afraid of something. It's in your shoulders.":
             $ tag("manipulator")
@@ -53,6 +58,7 @@ label bond_day1_aelira:
             aelira "(softer) ... Careful. That was almost clever."
             "She straightens your collar, deliberately, and does not step back."
             aelira "Almost."
+            show sprite aelira unguarded
 
     return
 
@@ -141,6 +147,7 @@ label night1_aelira:
     "Her fingers curl into the cloth."
 
     aelira "I find that unforgivably attractive."
+    show sprite aelira unguarded
 
     # Resonance
 
@@ -189,8 +196,11 @@ label night1_aelira:
         if explicit_content:
             call explicit_night1_aelira
         else:
+            scene cg aelira_night with fade
+            show overlay runes
             "The candle gutters."
             "{i}By morning there is one line of light on the floor, and the room smells of plum wine and cold air.{/i}"
+            scene bg room with fade
 
     else:
 
@@ -207,6 +217,7 @@ label night1_aelira:
         aelira "No. The Seal doesn't give second nights. (she looks at the window) Neither do I."
 
         "She stands very straight. The mask comes back down over her face, and it is worse than anger."
+        show sprite aelira
 
         aelira "You should go. And whoever sent you should know: I was willing. That's the part they'll hate."
 

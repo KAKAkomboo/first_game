@@ -128,6 +128,7 @@ label bond_day2_aelira:
     "She turns a page."
 
     aelira "Amateurs look at the seal."
+    show sprite aelira amused
 
     "She looks up."
 
@@ -160,6 +161,7 @@ label bond_day2_karra:
     "A slow look."
 
     karra "... Then you're not a thief. You're something worse."
+    show sprite karra grin
 
     return
 
@@ -174,12 +176,14 @@ label bond_day2_mirelle:
     "She is not praying. She is sitting with her hands in her lap, watching the light move."
 
     mirelle "You can come in. God won't mind. He's been very patient with me."
+    show sprite mirelle warm
 
     you "Are you all right?"
 
     mirelle "No."
 
     "A small, tired smile."
+    show sprite mirelle tired
 
     mirelle "But I'm used to it."
 
@@ -207,9 +211,10 @@ label pre_night2:
     mirelle "It might be worse."
 
     scene bg chapel with fade
-    show sprite mirelle at girl_right
+    show sprite mirelle tired at girl_right
 
     "{i}She leads you to the chapel. In the corner, behind a curtain, there is a small stone niche with three names carved into it. Two are worn. One is fresh.{/i}"
+    scene cg mirelle_day with fade
 
     mirelle "My brother. He was nineteen. The Guild burned our village for the timber rights."
 
@@ -218,6 +223,8 @@ label pre_night2:
     mirelle "He took three days to die. I sat with him. I prayed for a miracle, and the Temple sent a mercy-brother instead, and he put my brother to sleep. Quiet. No pain."
 
     "She looks at you."
+    scene bg chapel with fade
+    show sprite mirelle tired at girl_right
 
     mirelle "I have never been able to decide whether that was the kindest thing I have ever seen or the worst."
 
@@ -236,6 +243,7 @@ label night2_mirelle:
     elif prep_key == "world":
         you "And now you want to do it to the whole world."
         "A flare of anger, quickly mastered."
+        show sprite mirelle tired
         mirelle "... You say it like a sin. It is a {i}choice{/i}. The Seal does not kill. It {i}rests{/i}. It gives people the quiet I could not give him."
 
     else:
@@ -335,6 +343,8 @@ label night2_mirelle:
         if explicit_content:
             call explicit_night2_mirelle
         else:
+            scene cg mirelle_night with fade
+            show overlay runes
             "The gold light climbs her spine and spills over her shoulders. She gasps against your mouth and holds on."
 
             mirelle "(breathless) It's — it's answering —"
@@ -360,6 +370,7 @@ label night2_mirelle:
             mirelle "Mirelle. That's my name. Not \"the priestess,\" not \"Sister Thorne.\" Mirelle."
 
             "The candle goes out. Somewhere outside, the mountain keeps breathing."
+            scene bg room with fade
 
     else:
 

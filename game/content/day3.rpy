@@ -31,7 +31,7 @@ label day3_opening:
 
     "The linen closet. Of course. The one room in the monastery with no mirrors."
 
-    show sprite aelira at girl_right
+    show sprite aelira unguarded at girl_right
 
     aelira "I found your colleague."
 
@@ -71,7 +71,7 @@ label day3_opening:
 label bond_day3_aelira:
 
     scene bg corridor with fade
-    show sprite aelira at girl_right
+    show sprite aelira unguarded at girl_right
 
     "She is waiting where the corridor turns, as if she has been there long enough to deny it."
 
@@ -94,6 +94,7 @@ label bond_day3_aelira:
             $ tag("gallant")
             aelira "Careful. That is almost a kind question."
             "Her mouth curves."
+            show sprite aelira amused
             aelira "I might answer it."
 
         "You could stop performing. Just for one evening.":
@@ -113,10 +114,12 @@ label bond_day3_aelira:
 
 label bond_day3_karra:
 
-    scene bg yard with fade
-    show sprite karra at girl_right
+    scene cg karra_day with fade
 
     "She is not hitting the post. She is sitting on the low wall with the axe across her knees, watching the gate."
+
+    scene bg yard with fade
+    show sprite karra at girl_right
 
     karra "Someone paid the kitchen boys to be elsewhere last night. Two of them. Good coin."
 
@@ -149,6 +152,7 @@ label bond_day3_karra:
         "Whoever's buying silence is buying it from everyone. Including you.":
             $ tag("manipulator")
             "Her jaw tightens."
+            show sprite karra flat
             karra "... Careful. That's the second time you've implied I'm for sale. There won't be a third."
 
     return
@@ -176,6 +180,7 @@ label bond_day3_mirelle:
     mirelle "Because if I can be happy, then the Seal isn't mercy. It's just — sleep. And I've been telling myself it was mercy for six years."
 
     "A small, tired smile."
+    show sprite mirelle warm
 
     mirelle "You've ruined a very good story."
 
@@ -307,6 +312,7 @@ label night3_karra:
         "The runes surface along her shoulder — not delicate, like Aelira's, or branching, like Mirelle's. Karra's are broad and brutal, like brands, running from her collarbone down her arm to the wrist that holds the axe."
 
         "She looks at them and grins, and it is the first wholly unguarded expression you have seen on her."
+        show sprite karra grin
 
         karra "Well. Look at that."
 
@@ -333,11 +339,15 @@ label night3_karra:
         if explicit_content:
             call explicit_night3_karra
         else:
+            scene cg karra_night with fade
+            show overlay runes
             "The runes burn bright along her arm, and the steam takes the rest of the night."
+            scene bg bath with fade
 
     else:
 
         "The runes flicker at her shoulder — then sink, like a tide going out."
+        show sprite karra flat
 
         "She looks at her arm, then at you."
 

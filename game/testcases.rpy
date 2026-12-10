@@ -159,3 +159,12 @@ testsuite m0:
         click id "hud_language"
         click "English"
         assert "Day" timeout 5
+
+    testcase art_manifest:
+        description "Every asset in art/manifest.csv is registered (or safely falls back to a placeholder)."
+
+        assert eval len(ART_ASSETS) == 27
+        assert eval renpy.has_image("bg hall")
+        assert eval renpy.has_image("sprite aelira amused")
+        assert eval renpy.has_image("cg mirelle_explicit")
+        assert eval renpy.has_image("overlay runes")

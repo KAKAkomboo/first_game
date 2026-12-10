@@ -58,19 +58,9 @@ define GIRL_CHARS = {
 }
 
 
-# Placeholder visuals. Real art replaces these files later.
-image bg hall = Solid("#1b232b", xsize=1920, ysize=1080)
-image bg chapel = Solid("#241f1a", xsize=1920, ysize=1080)
-image bg bath = Solid("#16242a", xsize=1920, ysize=1080)
-image bg night = Solid("#0f1116", xsize=1920, ysize=1080)
-image bg steam = Solid("#22303a", xsize=1920, ysize=1080)
-image bg corridor = Solid("#211d22", xsize=1920, ysize=1080)
-image bg yard = Solid("#1c2226", xsize=1920, ysize=1080)
-image bg room = Solid("#241d24", xsize=1920, ysize=1080)
-
-image sprite aelira = Solid("#2f5d63", xsize=420, ysize=980)
-image sprite mirelle = Solid("#5c4b30", xsize=420, ysize=980)
-image sprite karra = Solid("#5c3329", xsize=420, ysize=980)
+# Visuals are defined by game/art/manifest.csv (see game/art.rpy).
+# Backgrounds, sprites and CG can be replaced by dropping files into game/art/;
+# missing files fall back to coloured placeholders.
 
 transform girl_right:
     xalign 0.78

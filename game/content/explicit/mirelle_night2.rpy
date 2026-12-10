@@ -5,6 +5,8 @@
 
 label explicit_night2_mirelle:
 
+    scene cg mirelle_explicit with fade
+
     "Her habit is tied with a simple cord. It comes loose easily."
 
     "Underneath she is softer than the robes suggest, and warmer, and she stands very still while you look at her — not shy, exactly. Braced. Like a woman waiting to be told she is allowed."
@@ -72,6 +74,7 @@ label explicit_night2_mirelle:
     "The gold light climbs her back like ivy. It spreads down her arms, over her hips, along the insides of her thighs, and every place it reaches she trembles. When she finally breaks, she breaks all at once: her back arching, her fingers in the sheet, a sound torn out of her that is not a prayer and not a name."
 
     "The runes blaze. Every line of the fragment writes itself in gold across her skin and holds there, steady and complete, until it begins to fade."
+    show overlay runes with dissolve
 
     "She lies shaking in your arms, crying without any sound at all."
 
@@ -92,6 +95,8 @@ label explicit_night2_mirelle:
     "She talks until her voice goes soft, and then she sleeps — really sleeps, for the first time in six years — and you lie awake and listen to the mountain breathe."
 
     "In the morning she is already dressed. But she has left the cord of her habit loose, and she does not tie it when she sees you looking."
+    scene bg room with fade
+    show sprite mirelle warm at girl_right
 
     mirelle "Mirelle. (she says it firmly, as if correcting a record) Not “the priestess.” Not “Sister Thorne.”"
 

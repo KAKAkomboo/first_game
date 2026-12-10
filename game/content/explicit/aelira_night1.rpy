@@ -5,6 +5,8 @@
 
 label explicit_night1_aelira:
 
+    scene cg aelira_explicit with fade
+
     "The first kiss is careful — the way two people kiss when they are still pretending this is a negotiation. Then her hand slides up into your hair, and the pretence dies quietly, and it is not careful at all."
 
     "She tastes of plum wine and cold mountain air. Her mouth is warmer than it has any right to be. When you pull her closer by the waist, the thin robe gives up being a barrier and becomes an invitation, and she makes a small sound against your mouth that she will absolutely deny in the morning."
@@ -64,6 +66,7 @@ label explicit_night1_aelira:
     aelira "Whisper — {i}Whisper{/i} —"
 
     "The runes answer before she can finish. A wave of silver rolls up her spine, holds, trembles at its peak — and then settles into something steady and bright, like a signature drying on a page. Every line of it. Every line of the fragment, written in her skin, reading itself out loud."
+    show overlay runes with dissolve
 
     "She shudders through the last of it and goes boneless against you, breathing hard, her hair sticking to her damp temple."
 
@@ -80,6 +83,8 @@ label explicit_night1_aelira:
     "Neither of you says anything for a while. There is nothing left to say that the dark has not already heard."
 
     "By morning the steam has thinned. She is already dressed when you wake — collar high, hair pinned, every line of her a locked door again. Only the book of poetry is still open on the windowsill, and only one line is marked with a fingernail's crease."
+    scene bg room with fade
+    show sprite aelira at girl_right
 
     "She does not say goodbye. At the door, without turning:"
 

@@ -27,6 +27,7 @@ label bond_day1_karra:
     you "Which is worse?"
 
     "A slow, flat smile."
+    show sprite karra grin
 
     karra "The first one."
 
@@ -39,16 +40,19 @@ label bond_day1_karra:
             $ tag("gallant")
             "She snorts."
             karra "Transparent. You. Right."
+            show sprite karra grin
 
         "You could always try hitting me instead of the post. See if I lie.":
             $ tag("bold")
             "A slow grin. Her hand is still at your jaw."
             karra "... I like that. Don't do it again."
+            show sprite karra grin
 
         "Whoever paid you — did they tell you what happens to hired hands when the job is done?":
             $ tag("manipulator")
             "The grin is gone. She steps back, and the cold comes in where she was standing."
             karra "... Now why would you go and say a thing like that."
+            show sprite karra flat
 
     "She turns away. Then, without looking at you:"
 
