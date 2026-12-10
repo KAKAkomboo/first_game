@@ -99,41 +99,35 @@ translate portuguese strings:
     old "One choice before midnight."
     new "Uma escolha antes da meia-noite."
 
-    old "Say something true"
-    new "Dizer algo verdadeiro"
+    old "She showed you the niche and the fresh name. The question is what you do with it."
+    new "Ela mostrou o nicho e o nome recente. A pergunta é o que você faz com isso."
 
-    old "Bring a gift"
-    new "Trazer um presente"
+    old "The third night belongs to the Clans. The bath-house, where there are no weapons in reach."
+    new "A terceira noite pertence aos Clãs. A casa de banhos, onde não há armas ao alcance."
 
-    old "Use a reagent"
-    new "Usar um reagente"
+    old "It was both. The mercy and the crime."
+    new "Foi as duas coisas. A misericórdia e o crime."
 
-    old "reagent"
-    new "reagente"
+    old "And now you want to do it to the whole world."
+    new "E agora você quer fazer isso com o mundo inteiro."
 
-    old "Say nothing"
-    new "Não dizer nada"
+    old "You're trying to apologise to your brother."
+    new "Você está tentando pedir desculpas ao seu irmão."
+
+    old "Your honesty — the whole truth about the Order"
+    new "Sua honestidade — toda a verdade sobre a Ordem"
+
+    old "A promise to tell her everything after midnight"
+    new "Uma promessa de contar tudo depois da meia-noite"
+
+    old "Tell her who paid the kitchen boys"
+    new "Contar quem pagou os rapazes da cozinha"
+
+    old "A lie that sounds like the truth"
+    new "Uma mentira que parece verdade"
 
     old "Day ended early."
     new "O dia terminou mais cedo."
-
-    old "(stub) The runes surface. The fragment is copied."
-    new "(stub) As runas surgem. O fragmento é copiado."
-
-    old "(stub) The runes fade. It wasn't enough."
-    new "(stub) As runas se apagam. Não foi o bastante."
-
-    old "(stub) %s. That's my name."
-    new "(stub) %s. Esse é o meu nome."
-
-    old "(stub) One fragment. Good. Do try not to enjoy it."
-    new "(stub) Um fragmento. Ótimo. Tente não gostar disso."
-
-    old "(stub) Empty hands. How disappointing. For both of us."
-    new "(stub) Mãos vazias. Que decepção. Para nós dois."
-
-    old "(stub) Fragments collected: %d. Style: %s."
-    new "(stub) Fragmentos reunidos: %d. Estilo: %s."
 
     old "Report to the Order"
     new "Reportar à Ordem"
@@ -141,17 +135,3 @@ translate portuguese strings:
     old "Hide the truth"
     new "Esconder a verdade"
 
-    old "(stub) Ending A: the Order gets its silence."
-    new "(stub) Final A: a Ordem consegue o seu silêncio."
-
-    old "(stub) Ending B: you break the Seal and run."
-    new "(stub) Final B: você quebra o Selo e foge."
-
-    old "(stub) Ending C: one kingdom sleeps."
-    new "(stub) Final C: um reino adormece."
-
-    old "(stub) Ending D: the silence comes down like snow."
-    new "(stub) Final D: o silêncio cai como neve."
-
-    old "(stub) Ending D: nobody wakes."
-    new "(stub) Final D: ninguém acorda."

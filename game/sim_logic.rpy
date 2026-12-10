@@ -10,6 +10,7 @@ default bonded_today = {"aelira": False, "mirelle": False, "karra": False}
 
 # Which night-prep option the player picked, read by the night scenes.
 default prep_key = ""
+default night_blocked = False
 
 default affection = {"aelira": 0, "mirelle": 0, "karra": 0}
 default intel = {"aelira": 0, "mirelle": 0, "karra": 0}
@@ -77,7 +78,9 @@ init -1 python:
     def resolve_prep(g, key):
         """Apply the night's preparation choice to the pools."""
         store.prep_key = key
+        store.night_blocked = False
 
+        # Night 1 — Aelira. Charm is cheap; the truth is the key.
         if key == "book":
             store.affection[g] += 1
             tag("gallant")
@@ -87,9 +90,33 @@ init -1 python:
         elif key in ("name", "letter"):
             store.affection[g] += 2
             tag("manipulator")
+
+        # Night 2 — Mirelle. Kindness, anger, or the cruel truth.
+        elif key == "both":
+            store.affection[g] += 2
+            tag("gallant")
+        elif key == "world":
+            store.affection[g] += 1
+            tag("bold")
+        elif key == "brother":
+            store.affection[g] += 2
+            tag("manipulator")
+
+        # Night 3 — Karra. A lie closes the fragment line outright.
         elif key == "truth":
             store.affection[g] += 2
             tag("bold")
+        elif key == "promise":
+            store.affection[g] += 1
+            tag("gallant")
+        elif key == "intel":
+            store.affection[g] += 2
+            tag("bold")
+        elif key == "lie":
+            store.night_blocked = True
+            tag("manipulator")
+
+        # Legacy / fallback options.
         elif key == "gift":
             store.affection[g] += 1
             tag("gallant")
@@ -103,6 +130,8 @@ init -1 python:
         return store.affection[g] + store.intel[g]
 
     def night_success(g):
+        if store.night_blocked:
+            return False
         return store.affection[g] >= MIN_BOND and night_points(g) >= NIGHT_GOAL
 
     def dominant_tag():

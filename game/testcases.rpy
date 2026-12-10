@@ -26,29 +26,34 @@ testsuite m0:
         click "Then I'll try to be worth reading."
         advance until screen "action_menu"
         click "End the day"
+        advance until screen "night_prep"
         click "you know her real name"
         advance until screen "day_card"
         assert eval fragments == 1
 
-        # Day 2 — Mirelle (placeholder scene).
+        # Day 2 — Mirelle, the incident, the chapel.
         click "Begin the day"
         click "Bond"
         click "Mirelle"
         advance until screen "action_menu"
         click "End the day"
-        click "Say something true"
+        advance until screen "night_prep"
+        click "It was both"
+        advance until screen "choice"
+        click "Then I'll say something true instead."
         advance until screen "day_card"
         assert eval fragments == 2
 
-        # Day 3 — Karra (placeholder scene).
+        # Day 3 — Karra, the tube, the bath-house.
         click "Begin the day"
         click "Bond"
         click "Karra"
+        advance until screen "choice"
+        click "Then you know I can't answer that."
         advance until screen "action_menu"
         click "End the day"
-        click "Say something true"
-
-        # Finale
+        advance until screen "night_prep"
+        click "Your honesty"
         advance until screen "choice"
         click "Report to the Order"
         advance until screen "main_menu"
@@ -62,6 +67,7 @@ testsuite m0:
         click "Recon"
         click "Aelira"
         click "End the day"
+        advance until screen "night_prep"
         assert "Mention the letter"
 
         click "Mention the letter"
@@ -73,6 +79,7 @@ testsuite m0:
 
         click "Begin the day"
         click "End the day"
+        advance until screen "night_prep"
         click "A book of old poetry"
         advance until screen "choice"
         click "Skip the etiquette."
@@ -80,21 +87,26 @@ testsuite m0:
 
         click "Begin the day"
         click "End the day"
-        click "Say nothing"
+        advance until screen "night_prep"
+        click "And now you want to do it to the whole world."
+        advance until screen "choice"
+        click "Then I'll say something true instead."
         advance until screen "day_card"
 
         click "Begin the day"
         click "End the day"
-        click "Say nothing"
+        advance until screen "night_prep"
+        click "A lie that sounds like the truth"
         advance until screen "main_menu"
 
     testcase explicit_build:
-        description "The paid build continues after the fade."
+        description "The paid build continues after the fade on all three nights."
 
         assert eval not explicit_content
         click id "dev_explicit"
         assert eval explicit_content
 
+        # Night 1
         click "Begin the day"
         click "Bond"
         click "Aelira"
@@ -102,10 +114,40 @@ testsuite m0:
         click "Then I'll try to be worth reading."
         advance until screen "action_menu"
         click "End the day"
+        advance until screen "night_prep"
         click "you know her real name"
         advance until "This is a terrible idea."
         advance until screen "day_card"
         assert eval fragments == 1
+
+        # Night 2
+        click "Begin the day"
+        click "Bond"
+        click "Mirelle"
+        advance until screen "action_menu"
+        click "End the day"
+        advance until screen "night_prep"
+        click "It was both"
+        advance until screen "choice"
+        click "Then I'll say something true instead."
+        advance until "The silence is worse than the cold."
+        advance until screen "day_card"
+        assert eval fragments == 2
+
+        # Night 3
+        click "Begin the day"
+        click "Bond"
+        click "Karra"
+        advance until screen "choice"
+        click "Then you know I can't answer that."
+        advance until screen "action_menu"
+        click "End the day"
+        advance until screen "night_prep"
+        click "Your honesty"
+        advance until "They had a good life."
+        advance until screen "choice"
+        click "Hide the truth"
+        advance until screen "main_menu"
 
     testcase languages:
         description "Switching EN -> ES -> EN updates the UI."

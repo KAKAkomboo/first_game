@@ -99,41 +99,35 @@ translate spanish strings:
     old "One choice before midnight."
     new "Una elección antes de medianoche."
 
-    old "Say something true"
-    new "Decir algo verdadero"
+    old "She showed you the niche and the fresh name. The question is what you do with it."
+    new "Ella te mostró el nicho y el nombre reciente. La pregunta es qué haces con eso."
 
-    old "Bring a gift"
-    new "Traer un regalo"
+    old "The third night belongs to the Clans. The bath-house, where there are no weapons in reach."
+    new "La tercera noche pertenece a los Clanes. La casa de baños, donde no hay armas al alcance."
 
-    old "Use a reagent"
-    new "Usar un reactivo"
+    old "It was both. The mercy and the crime."
+    new "Fue ambas cosas. La misericordia y el crimen."
 
-    old "reagent"
-    new "reactivo"
+    old "And now you want to do it to the whole world."
+    new "Y ahora quieres hacerlo con el mundo entero."
 
-    old "Say nothing"
-    new "No decir nada"
+    old "You're trying to apologise to your brother."
+    new "Estás intentando pedirle perdón a tu hermano."
+
+    old "Your honesty — the whole truth about the Order"
+    new "Tu honestidad — toda la verdad sobre la Orden"
+
+    old "A promise to tell her everything after midnight"
+    new "Una promesa de contárselo todo después de medianoche"
+
+    old "Tell her who paid the kitchen boys"
+    new "Decirle quién pagó a los chicos de la cocina"
+
+    old "A lie that sounds like the truth"
+    new "Una mentira que suena a verdad"
 
     old "Day ended early."
     new "El día terminó antes."
-
-    old "(stub) The runes surface. The fragment is copied."
-    new "(stub) Las runas emergen. El fragmento queda copiado."
-
-    old "(stub) The runes fade. It wasn't enough."
-    new "(stub) Las runas se apagan. No fue suficiente."
-
-    old "(stub) %s. That's my name."
-    new "(stub) %s. Ese es mi nombre."
-
-    old "(stub) One fragment. Good. Do try not to enjoy it."
-    new "(stub) Un fragmento. Bien. Intenta no disfrutarlo."
-
-    old "(stub) Empty hands. How disappointing. For both of us."
-    new "(stub) Manos vacías. Qué decepción. Para los dos."
-
-    old "(stub) Fragments collected: %d. Style: %s."
-    new "(stub) Fragmentos reunidos: %d. Estilo: %s."
 
     old "Report to the Order"
     new "Informar a la Orden"
@@ -141,17 +135,3 @@ translate spanish strings:
     old "Hide the truth"
     new "Ocultar la verdad"
 
-    old "(stub) Ending A: the Order gets its silence."
-    new "(stub) Final A: la Orden consigue su silencio."
-
-    old "(stub) Ending B: you break the Seal and run."
-    new "(stub) Final B: rompes el Sello y huyes."
-
-    old "(stub) Ending C: one kingdom sleeps."
-    new "(stub) Final C: un reino duerme."
-
-    old "(stub) Ending D: the silence comes down like snow."
-    new "(stub) Final D: el silencio cae como la nieve."
-
-    old "(stub) Ending D: nobody wakes."
-    new "(stub) Final D: nadie despierta."
