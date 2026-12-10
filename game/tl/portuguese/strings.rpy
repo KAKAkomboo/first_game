@@ -75,6 +75,21 @@ translate portuguese strings:
     old "Need %d points. At least one must come from time together."
     new "Precisa de %d pontos. Pelo menos um deve vir do tempo juntos."
 
+    old "The first night belongs to the Guild. She has taken the eastern room, the one that looks at the mountain."
+    new "A primeira noite pertence à Guilda. Ela ficou com o quarto leste, o que dá para a montanha."
+
+    old "A book of old poetry"
+    new "Um livro de poesia antiga"
+
+    old "A bottle of plum wine"
+    new "Uma garrafa de vinho de ameixa"
+
+    old "The truth — you know her real name"
+    new "A verdade — você sabe o nome real dela"
+
+    old "Mention the letter she burned this morning"
+    new "Mencionar a carta que ela queimou hoje de manhã"
+
     old "Back"
     new "Voltar"
 

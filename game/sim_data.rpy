@@ -49,6 +49,7 @@ define mirelle = Character("Mirelle", color="#e0c27a")
 define karra = Character("Karra", color="#d98a6a")
 define curator = Character("Curator", color="#c9a7ff")
 define otham = Character("Brother Otham", color="#b9c2cc")
+define you = Character("You", color="#9fb3c8")
 
 define GIRL_CHARS = {
     "aelira": aelira,
@@ -62,6 +63,10 @@ image bg hall = Solid("#1b232b", xsize=1920, ysize=1080)
 image bg chapel = Solid("#241f1a", xsize=1920, ysize=1080)
 image bg bath = Solid("#16242a", xsize=1920, ysize=1080)
 image bg night = Solid("#0f1116", xsize=1920, ysize=1080)
+image bg steam = Solid("#22303a", xsize=1920, ysize=1080)
+image bg corridor = Solid("#211d22", xsize=1920, ysize=1080)
+image bg yard = Solid("#1c2226", xsize=1920, ysize=1080)
+image bg room = Solid("#241d24", xsize=1920, ysize=1080)
 
 image sprite aelira = Solid("#2f5d63", xsize=420, ysize=980)
 image sprite mirelle = Solid("#5c4b30", xsize=420, ysize=980)

@@ -39,7 +39,7 @@ screen day_hud():
 
             hbox:
                 spacing 12
-                textbutton ("Explicit: %s" % ("ON" if explicit_content else "OFF")) action ToggleVariable("explicit_content")
+                textbutton ("Explicit: %s" % ("ON" if explicit_content else "OFF")) action ToggleVariable("explicit_content") id "dev_explicit"
                 text ("DEV" + "  |  " + "%s: %s" % ("Style", dominant_tag())) size 18
 
 
@@ -101,7 +101,8 @@ screen pick_girl(mode):
             null height 6
 
             for key in NIGHT_ORDER:
-                textbutton ("%s   -   %s %d / %s %d" % (GIRLS[key]["name"], _("Time"), affection[key], _("Intel"), intel[key])) action Return(key)
+                if mode != "bond" or not bonded_today[key]:
+                    textbutton ("%s   -   %s %d / %s %d" % (GIRLS[key]["name"], _("Time"), affection[key], _("Intel"), intel[key])) action Return(key)
 
             null height 12
             textbutton _("Back") action Return(None)
@@ -109,6 +110,7 @@ screen pick_girl(mode):
 
 screen night_prep(g):
     $ gn = GIRLS[g]["name"]
+    $ special = (day == 1 and g == "aelira")
 
     frame:
         xalign 0.5
@@ -122,17 +124,27 @@ screen night_prep(g):
             text _("One choice before midnight.") size 20
             null height 6
 
+            if special:
+                text _("The first night belongs to the Guild. She has taken the eastern room, the one that looks at the mountain.") size 18
+
             text ("%s %d  ·  %s %d" % (_("Time"), affection[g], _("Intel"), intel[g])) size 22
             text (_("Need %d points. At least one must come from time together.") % NIGHT_GOAL) size 18
             null height 10
 
-            textbutton ("%s  +2" % _("Say something true")) action Return("truth")
-            textbutton ("%s  +1" % _("Bring a gift")) action Return("gift")
+            if special:
+                textbutton ("%s  +1" % _("A book of old poetry")) action Return("book")
+                textbutton ("%s  +1" % _("A bottle of plum wine")) action Return("wine")
+                textbutton ("%s  +2" % _("The truth — you know her real name")) action Return("name")
+                if intel[g] >= 2:
+                    textbutton ("%s  +2" % _("Mention the letter she burned this morning")) action Return("letter")
+            else:
+                textbutton ("%s  +2" % _("Say something true")) action Return("truth")
+                textbutton ("%s  +1" % _("Bring a gift")) action Return("gift")
 
-            if reagents > 0:
-                textbutton ("%s  +1 %s, -1 %s" % (_("Use a reagent"), _("Intel"), _("reagent"))) action Return("reagent")
+                if reagents > 0:
+                    textbutton ("%s  +1 %s, -1 %s" % (_("Use a reagent"), _("Intel"), _("reagent"))) action Return("reagent")
 
-            textbutton ("%s  +0" % _("Say nothing")) action Return("silence")
+                textbutton ("%s  +0" % _("Say nothing")) action Return("silence")
 
 
 screen language_select():

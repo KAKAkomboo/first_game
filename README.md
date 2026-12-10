@@ -17,7 +17,7 @@ Requires the Ren'Py 8.6 SDK; the path is set at the top of both `.bat` files.
 - `docs/requirements.md` — scope, mechanics, milestones.
 - `docs/scenario.md` — setting, characters, endings.
 - `docs/script/` — day 1–3 scripts and the explicit continuations.
-- `docs/m0-status.md` — what the current build does.
+- `docs/status.md` — what the current build does.
 
 ## Content note
 

@@ -75,6 +75,21 @@ translate spanish strings:
     old "Need %d points. At least one must come from time together."
     new "Necesitas %d puntos. Al menos uno debe venir del tiempo juntos."
 
+    old "The first night belongs to the Guild. She has taken the eastern room, the one that looks at the mountain."
+    new "La primera noche pertenece al Gremio. Ha tomado la habitación del este, la que mira a la montaña."
+
+    old "A book of old poetry"
+    new "Un libro de poesía antigua"
+
+    old "A bottle of plum wine"
+    new "Una botella de vino de ciruela"
+
+    old "The truth — you know her real name"
+    new "La verdad — sabes su nombre real"
+
+    old "Mention the letter she burned this morning"
+    new "Mencionar la carta que quemó esta mañana"
+
     old "Back"
     new "Volver"
 

@@ -1,4 +1,4 @@
-# M0 — day loop and nights.
+# Day loop, night dispatch, finale.
 
 label day_loop:
 
@@ -18,11 +18,20 @@ label day_loop:
             $ actions_left = 0
             $ renpy.notify(_("Day ended early."))
 
-        elif picked in ("bond", "recon"):
-            call screen pick_girl(picked)
+        elif picked == "bond":
+            call screen pick_girl("bond")
             $ target = _return
             if target:
-                $ do_action(picked, target)
+                $ do_action("bond", target)
+                $ scene_label = "bond_day%d_%s" % (day, target)
+                if renpy.has_label(scene_label):
+                    call expression scene_label
+
+        elif picked == "recon":
+            call screen pick_girl("recon")
+            $ target = _return
+            if target:
+                $ do_action("recon", target)
 
         else:
             $ do_action(picked)
@@ -40,36 +49,20 @@ label night_sequence(d):
 
     call screen night_prep(g)
     $ resolve_prep(g, _return)
-
-    scene bg night with fade
-    $ renpy.show("sprite " + g, at_list=[girl_right], tag="girl")
+    $ ok = night_success(g)
 
     if config.developer:
         $ renpy.say(None, "[[DEV] %s — time %d, intel %d, need %d (min time %d)" % (GIRLS[g]["name"], affection[g], intel[g], NIGHT_GOAL, MIN_BOND))
 
-    $ ok = night_success(g)
+    call expression "night%d_%s" % (d, g)
 
     if ok:
         $ fragments += 1
         $ fragments_by[g] = True
-        $ renpy.say(GIRL_CHARS[g], _("(stub) The runes surface. The fragment is copied."))
-    else:
-        $ renpy.say(GIRL_CHARS[g], _("(stub) The runes fade. It wasn't enough."))
 
-    $ renpy.say(GIRL_CHARS[g], _("(stub) %s. That's my name.") % GIRLS[g]["name"])
-
-    $ renpy.hide("girl")
-    call codec_stub(g, ok)
-
-    return
-
-
-label codec_stub(g, ok):
-
-    if ok:
-        curator "(stub) One fragment. Good. Do try not to enjoy it."
-    else:
-        curator "(stub) Empty hands. How disappointing. For both of us."
+    $ codec = "codec_after_day%d" % d
+    if renpy.has_label(codec):
+        call expression codec
 
     return
 
@@ -78,10 +71,8 @@ label finale:
 
     scene bg hall with fade
 
-    $ d = dominant_tag()
-    $ renpy.say(None, _("(stub) Fragments collected: %d. Style: %s.") % (fragments, d))
-
     if fragments >= 3:
+        "Three fragments. The reliquary is warm under your hand, and the room is very quiet."
         menu:
             "Report to the Order":
                 jump ending_report
@@ -99,21 +90,21 @@ label finale:
 
 
 label ending_report:
-    $ renpy.say(None, _("(stub) Ending A: the Order gets its silence."))
+    "The Order gets its silence. You get a promotion, a new name, and a room with no mirrors."
     return
 
 label ending_hide:
-    $ renpy.say(None, _("(stub) Ending B: you break the Seal and run."))
+    "You break the Seal. The runes go out one by one, and somewhere in the mirror the Curator is still talking, and then he isn't."
     return
 
 label ending_two:
-    $ renpy.say(None, _("(stub) Ending C: one kingdom sleeps."))
+    "The ritual fails halfway. One kingdom sleeps. The others wake to a world with a hole in it."
     return
 
 label ending_one:
-    $ renpy.say(None, _("(stub) Ending D: the silence comes down like snow."))
+    "The Seal completes without you. The silence comes down like snow."
     return
 
 label ending_zero:
-    $ renpy.say(None, _("(stub) Ending D: nobody wakes."))
+    "The Seal completes without you. The last thing you see is the candle in the chapel, and three names carved into a niche, and one of them fresh."
     return

@@ -5,6 +5,12 @@ default actions_left = ACTIONS_PER_DAY
 default energy = MAX_ENERGY
 default reagents = 0
 
+# One conversation with each girl per day. Keeps the scripted scenes from repeating.
+default bonded_today = {"aelira": False, "mirelle": False, "karra": False}
+
+# Which night-prep option the player picked, read by the night scenes.
+default prep_key = ""
+
 default affection = {"aelira": 0, "mirelle": 0, "karra": 0}
 default intel = {"aelira": 0, "mirelle": 0, "karra": 0}
 
@@ -21,9 +27,16 @@ init -1 python:
     def start_day():
         store.actions_left = ACTIONS_PER_DAY
         store.energy = MAX_ENERGY
+        store.bonded_today = {"aelira": False, "mirelle": False, "karra": False}
 
     def can_act(action):
-        return store.actions_left > 0 and store.energy >= ACTION_COST[action]
+        if store.actions_left <= 0:
+            return False
+        if store.energy < ACTION_COST[action]:
+            return False
+        if action == "bond" and not any(not store.bonded_today[g] for g in NIGHT_ORDER):
+            return False
+        return True
 
     def do_action(action, target=None):
         store.actions_left -= 1
@@ -31,6 +44,7 @@ init -1 python:
 
         if action == "bond":
             store.affection[target] += 1
+            store.bonded_today[target] = True
             store.last_result = "Bond +1: " + GIRLS[target]["name"]
 
         elif action == "recon":
@@ -62,7 +76,18 @@ init -1 python:
 
     def resolve_prep(g, key):
         """Apply the night's preparation choice to the pools."""
-        if key == "truth":
+        store.prep_key = key
+
+        if key == "book":
+            store.affection[g] += 1
+            tag("gallant")
+        elif key == "wine":
+            store.affection[g] += 1
+            tag("bold")
+        elif key in ("name", "letter"):
+            store.affection[g] += 2
+            tag("manipulator")
+        elif key == "truth":
             store.affection[g] += 2
             tag("bold")
         elif key == "gift":
